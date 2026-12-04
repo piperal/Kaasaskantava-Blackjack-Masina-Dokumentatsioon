@@ -2,7 +2,7 @@
 # Kaasaskantav Blackjacki Masin
 
 ## 1. Projekti eesmärk ja lühikirjeldus
-Projekti eesmärk oli luua kaasaskantev masin, millega on võimalik mängida blackjacki.
+Projekti eesmärk oli luua kaasaskantav masin, millega on võimalik mängida blackjacki.
 Mäng käib ühe mängija ja diileri vahel, ning mängija saab valida 3 erineva raskusasmte vahel.
 Tegu on traditsioonilise blackjackiga, kus mängija 'hitib' või 'standib', proovides saada nii
 ligidale 21-ühele kui võimalik. Seade on mõeldud hasartmängude huvilistele või inimestele kellel on igav.
@@ -22,7 +22,7 @@ Viik annab 0 ja diileri blackjack on 0 punkti.
 ## 2. Sisendite loetelu
 
 - Nupp "hit" ehk, vasakpoolne nupp mängu sees võtab kaarte juurde
-- Nupp "hit" mängust väljas läheb järgmisele lehele (kui mäng läbi saab saab minna 'hit' nupuga edasi)
+- Nupp "hit" mängust väljas läheb järgmisele lehele (kui mäng läbi saab minna 'hit' nupuga edasi)
 - Nupp "stand" ehk, parempoolne nupp mängu sees lõpetab mängija kaartide võtmise
 - Nupp "stand" mängust väljas valib raskustaset (easy, medium, hard)
 
@@ -50,7 +50,7 @@ Viik annab 0 ja diileri blackjack on 0 punkti.
 
 - kui mängija summa läheb üle 21, kaotab ta kohe (−1);
 - kui mängija summa on täpselt 21, läheb käik automaatselt diilerile;
-- blackjack kahe esimese kaardiga: mängijal +5, diileril 0, mõlemal 0;
+- Kui blackjack on ainult mängijal, saab ta +5; kui ainult diileril või mõlemal, 0 punkti
 - diiler võtab kaarte, kuni summa jõuab 19-ni (Easy), 17-ni (Medium) või 15-ni (Hard);
 - kui diileri summa läheb üle 21, saab mängija +1. Kui mängija summa on suurem, saab ta +1, kui väiksem, siis −1, ja võrdse summaga 0;
 - äss on 11 punkti, aga muutub vajaduse korral 1-ks.
@@ -64,9 +64,7 @@ Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](/hardware/kom
 - 2 x LCD ekraan + I2C moodul 
 - TM1637 moodul
 - 2 mikrolülitit, Tactile Push Button Switch
-- I2C driver (Wire)
-- LCD driver (LiquidCrystal_I2C)
-- 4 segmendiga TM1637 driver (TM1637)
+- 4 segmendiga TM1637 driver
 - 3D prinditud ümbris
 - Toiteallikas:  USB akupank, 5V ~2 A
 
@@ -96,7 +94,7 @@ Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](/hardware/kom
 | | 2. jalg | GND | |
 | Arduino Uno | A0 | – | ühendamata, juhusliku seemne allikas |
 |USB akupank|USB pesa|Arduino USB-pesa|-|
-|Arduino 5V ja GND||prototüüplaua toiteread|-|
+|Arduino 5V ja GND| + / − | 5V / GND | -
 
 ---
 
