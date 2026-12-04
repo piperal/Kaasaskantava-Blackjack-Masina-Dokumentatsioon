@@ -1,6 +1,6 @@
 # Kaasaskantev Blackjacki Masin
 
-# Projekti eesmärk ja lühikirjeldus
+## 1. Projekti eesmärk ja lühikirjeldus
 Projekti eesmärk oli luua kaasaskantev masin, millega on võimalik mängida blackjacki.
 Mängg käib ühe mängija ja diileri vahel, ning mängja saab valida 3 erineva raksuasastme vahel.
 Tegu on traditsioonilise blackjackiga, kus mängija 'hitib' või 'standib', proovides saada nii
@@ -72,7 +72,6 @@ Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](../hardware/k
 ---
 
 ## 6. Ühendusskeem
-**Kuidas kõik osad on omavahel ühendatud?**
 ![Ühendusskeem](/hardware/wiring-diagram.png)
 
 
@@ -95,8 +94,8 @@ Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](../hardware/k
 | STAND nupp | 1. jalg | D2 | `INPUT_PULLUP`, vajutatult LOW |
 | | 2. jalg | GND | |
 | Arduino Uno | A0 | – | ühendamata, juhusliku seemne allikas |
-
-- Vooluallikas akupank
+|USB akupank|USB pesa|Arduino USB-pesa|-|
+|Arduino 5V ja GND||prototüüplaua toiteread|-|
 
 ---
 
@@ -117,7 +116,8 @@ Kood asub: [src/blackjack1screen.ino](../src/blackjack1screen.ino)
 ### Paigaldamine
 1. Avage fail [src/blackjack1screen.ino](../src/blackjack1screen.ino) Arduino UNO IDE-s
 2. Copy paste kood, või uploadige see fail IDE-se
-3. Väga tähtis osa mida peab tegema on võtma üks LCD ekraan, ja vaadata selle taha paigaldatud I2C moodulit, ja teha kindlaks et kaks A0 joodi punkti oleks ühendatud, kuna muidi ei saa süsteem aru et tegu on 2 erineva ekraaniga
+3. Teegid saab lisada Arduino IDE library manageri kaudu
+4. Väga tähtis osa mida peab tegema on võtma üks LCD ekraan, ja vaadata selle taha paigaldatud I2C moodulit, ja teha kindlaks et kaks A0 joodi punkti oleks ühendatud, kuna muidi ei saa süsteem aru et tegu on 2 erineva ekraaniga
 
 ### Kuidas kood töötab
 Masinat tööle pannes jooksutatakse koodi setup(), mis aktiveerib ekraanid ja seab seemne, millega hakatakse genereerima suvalisi arve.
@@ -136,3 +136,8 @@ Mängus on olekut kontrollitakse 3 lipuga: selectingDifficulty, playerTurn ja ga
 - Kardipakk koosneb numbritest 0 - 51, mis segatakse algoritmiga laiali
 - Diiler võtab kaarte kuni summa jõuab piirini dealerStandScrore. Piir sõltub raskusastmest: Easy puhul 19, Medium 17 ja Hard 15. Lihtsal tasemel jõuab diiler sagedamini üle 21, sest võtab kaarte rohkem.
 - Võit annab +1 punkti, kaotus -1 punkti ja viik 0 punkti. Kui mängu alguses saadakse 2 esimese kaardiga blackjack, siis antakse 5 punkti
+
+
+## 8. Fotod
+![ühendused ilma korpusetta](20261118_153154.jpg)
+![ühendused ilma korpusetta](20261118_153313.jpg)
