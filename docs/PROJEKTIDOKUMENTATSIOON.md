@@ -1,13 +1,13 @@
-# Kaasaskantev Blackjacki Masin
+# Kaasaskantav Blackjacki Masin
 
 ## 1. Projekti eesmärk ja lühikirjeldus
 Projekti eesmärk oli luua kaasaskantev masin, millega on võimalik mängida blackjacki.
-Mängg käib ühe mängija ja diileri vahel, ning mängja saab valida 3 erineva raksuasastme vahel.
+Mäng käib ühe mängija ja diileri vahel, ning mängija saab valida 3 erineva raskusasmte vahel.
 Tegu on traditsioonilise blackjackiga, kus mängija 'hitib' või 'standib', proovides saada nii
-ligidale 21-ühele kui võimalik. Seade on mõeldud hasartmängude huvilistele või inimiestele kellel on igav.
+ligidale 21-ühele kui võimalik. Seade on mõeldud hasartmängude huvilistele või inimestele kellel on igav.
 
 Masin kasutab kahte LCD ekraani koos I2C mooduliga, ühte nelja kohalist TM1637 moodulit, kahte nuppu ja Arduino UNO-t ise.
-Masina ülemine ekraan kuvab mängija kaardid ja alumine ekraan kuvad diileri kaardid.
+Masina ülemine ekraan kuvab mängija kaardid ja alumine ekraan kuvab diileri kaardid.
 
 Masina tööle panemisel kuvatakse ülemisele ekraanile juhend, et mida kumbki nupp teeb ja on võimalik muuta raskusastet, 
 või kohe minna mängima.
@@ -23,7 +23,7 @@ Viik annab 0 ja diileri blackjack on 0 punkti.
 - Nupp "hit" ehk, vasakpoolne nupp mängu sees võtab kaarte juurde
 - Nupp "hit" mängust väljas läheb järgmisele lehele (kui mäng läbi saab saab minna 'hit' nupuga edasi)
 - Nupp "stand" ehk, parempoolne nupp mängu sees lõpetab mängija kaartide võtmise
-- Nupp "stand" mängust väljas valib rastustaset (easy, medium, hard)
+- Nupp "stand" mängust väljas valib raskustaset (easy, medium, hard)
 
 ---
 
@@ -41,7 +41,7 @@ Viik annab 0 ja diileri blackjack on 0 punkti.
 
 - Kui vajutatakse "hit" nuppu, vasak poolset nuppu, siis:
   - kui on mängus sees, siis antakse mängijale kaart juurde
-  - kui ei ole mängus sees, siis alustatab algmenüüst mängu või peale mängu läbi saamist saab sama raskusatmega edasi mängida
+  - kui ei ole mängus sees, siis alustab algmenüüst mängu või peale mängu läbi saamist saab sama raskusastmega edasi mängida
 
 - Kui vajutatakse "stand" nuppu, parem poolset nuppu:
   - kui on mängus sees, siis lõpetatakse kaartide juurde võtmine
@@ -117,14 +117,14 @@ Kood asub: [src/blackjack1screen.ino](../src/blackjack1screen.ino)
 1. Avage fail [src/blackjack1screen.ino](../src/blackjack1screen.ino) Arduino UNO IDE-s
 2. Copy paste kood, või uploadige see fail IDE-se
 3. Teegid saab lisada Arduino IDE library manageri kaudu
-4. Väga tähtis osa mida peab tegema on võtma üks LCD ekraan, ja vaadata selle taha paigaldatud I2C moodulit, ja teha kindlaks et kaks A0 joodi punkti oleks ühendatud, kuna muidi ei saa süsteem aru et tegu on 2 erineva ekraaniga
+4. Väga tähtis osa mida peab tegema on võtma üks LCD ekraan, ja vaadata selle taha paigaldatud I2C moodulit, ja teha kindlaks et kaks A0 joodi punkti oleks ühendatud, kuna muidu ei saa süsteem aru et tegu on 2 erineva ekraaniga
 
 ### Kuidas kood töötab
 Masinat tööle pannes jooksutatakse koodi setup(), mis aktiveerib ekraanid ja seab seemne, millega hakatakse genereerima suvalisi arve.
 
 Kui masin töötab, hakkab süsteem kontrollima kas vajutatakse HIT või STAND loop() koodi blokiga.
 
-Mängus on olekut kontrollitakse 3 lipuga: selectingDifficulty, playerTurn ja gameOver
+Mängus olekut kontrollitakse 3 lipuga: selectingDifficulty, playerTurn ja gameOver
 
 | Olek | HIT | STAND |
 |---|---|---|
@@ -133,8 +133,8 @@ Mängus on olekut kontrollitakse 3 lipuga: selectingDifficulty, playerTurn ja ga
 | Mäng läbi | uus mäng | tagasi raskusastme valikusse |
 
 ### Mängu Loogika
-- Kardipakk koosneb numbritest 0 - 51, mis segatakse algoritmiga laiali
-- Diiler võtab kaarte kuni summa jõuab piirini dealerStandScrore. Piir sõltub raskusastmest: Easy puhul 19, Medium 17 ja Hard 15. Lihtsal tasemel jõuab diiler sagedamini üle 21, sest võtab kaarte rohkem.
+- Kaardipakk koosneb numbritest 0 - 51, mis segatakse algoritmiga laiali
+- Diiler võtab kaarte kuni summa jõuab piirini dealerStandScore. Piir sõltub raskusastmest: Easy puhul 19, Medium 17 ja Hard 15. Lihtsal tasemel jõuab diiler sagedamini üle 21, sest võtab kaarte rohkem.
 - Võit annab +1 punkti, kaotus -1 punkti ja viik 0 punkti. Kui mängu alguses saadakse 2 esimese kaardiga blackjack, siis antakse 5 punkti
 
 
