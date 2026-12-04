@@ -12,7 +12,7 @@ Masina ülemine ekraan kuvab mängija kaardid ja alumine ekraan kuvad diileri ka
 Masina tööle panemisel kuvatakse ülemisele ekraanile juhend, et mida kumbki nupp teeb ja on võimalik muuta raskusastet, 
 või kohe minna mängima.
 
-4 kohaline TM1637 ekraan näitab mängija skoori, võit annab 1 punkti, kaotus võtab 1 punkti ja blackjack annab 2 punkti. 
+4 kohaline TM1637 ekraan näitab mängija skoori, võit annab 1 punkti, kaotus võtab 1 punkti ja kahe esimese kaardiga blackjack annab 5 punkti. 
 Viik annab 0 ja diileri blackjack võtab 1 punkti.
 
 
@@ -66,6 +66,28 @@ Viik annab 0 ja diileri blackjack võtab 1 punkti.
 ## 6. Ühendusskeem
 **Kuidas kõik osad on omavahel ühendatud?**
 ![Ühendusskeem](/hardware/wiring-diagram.png)
+
+
+| Komponent | Komponendi viik | Arduino Uno viik | Märkus |
+|---|---|---|---|
+| LCD 1 – diileri ekraan (I2C, aadress `0x27`) | GND | GND | ühise GND rea kaudu |
+| | VCC | 5V | ühise 5V rea kaudu |
+| | SDA | SDA (A4) | I2C siin, jagatud LCD 2-ga |
+| | SCL | SCL (A5) | I2C siin, jagatud LCD 2-ga |
+| LCD 2 – mängija ekraan (I2C, aadress `0x26`) | GND | GND | ühise GND rea kaudu |
+| | VCC | 5V | ühise 5V rea kaudu |
+| | SDA | SDA (A4) | I2C siin, jagatud LCD 1-ga |
+| | SCL | SCL (A5) | I2C siin, jagatud LCD 1-ga |
+| TM1637 4-kohaline näidik | CLK | A3 | |
+| | DIO | A2 | |
+| | VCC | 5V | ühise 5V rea kaudu |
+| | GND | GND | ühise GND rea kaudu |
+| HIT nupp | 1. jalg | D3 | `INPUT_PULLUP`, vajutatult LOW |
+| | 2. jalg | GND | |
+| STAND nupp | 1. jalg | D2 | `INPUT_PULLUP`, vajutatult LOW |
+| | 2. jalg | GND | |
+| Arduino Uno | A0 | – | ühendamata, juhusliku seemne allikas |
+
 - Vooluallikas akupank
 
 ---
@@ -74,7 +96,35 @@ Viik annab 0 ja diileri blackjack võtab 1 punkti.
 
 Kood asub: [src/blackjack1screen.ino](../src/blackjack1screen.ino)
 
+### Riistvara
+- Kaks 16×2 LCD-ekraani I2C kaudu. Diileri ekraan on aadressil 0x27, mängija oma aadressil 0x26.
+- 4-kohaline TM1637 näidik (viigud A2 ja A3) näitab mängija koondpunkte.
+- Kaks nuppu: HIT viigul 3 ja STAND viigul 2. Mõlemal on sisemine pull-up, nii et vajutatud nupp annab LOW.
+
 ### Teegid
 - Wire
 - LiquidCrystal_I2C - sellega ühendatakse LCD ekraanid
 - TM1637 - sellega ühendatakse 4 kohaline ekraan
+
+### Paigaldamine
+1. Avage fail [src/blackjack1screen.ino](../src/blackjack1screen.ino) Arduino UNO IDE-s
+2. Copy paste kood, või uploadige see fail IDE-se
+3. Väga tähtis osa mida peab tegema on võtma üks LCD ekraan, ja vaadata selle taha paigaldatud I2C moodulit, ja teha kindlaks et kaks A0 joodi punkti oleks ühendatud, kuna muidi ei saa süsteem aru et tegu on 2 erineva ekraaniga
+
+### Kuidas kood töötab
+Masinat tööle pannes jooksutatakse koodi setup(), mis aktiveerib ekraanid ja seab seemne, millega hakatakse genereerima suvalisi arve.
+
+Kui masin töötab, hakkab süsteem kontrollima kas vajutatakse HIT või STAND loop() koodi blokiga.
+
+Mängus on olekut kontrollitakse 3 lipuga: selectingDifficulty, playerTurn ja gameOver
+
+| Olek | HIT | STAND |
+|---|---|---|
+| Raskusastme valik | alustab mängu | vahetab raskusastet (Easy → Medium → Hard) |
+| Mängija käik | võtab kaardi | annab käigu diilerile |
+| Mäng läbi | uus mäng | tagasi raskusastme valikusse |
+
+### Mängu Loogika
+- Kardipakk koosneb numbritest 0 - 51, mis segatakse algoritmiga laiali
+- Diiler võtab kaarte kuni summa jõuab piirini dealerStandScrore. Piir sõltub raskusastmest: Easy puhul 19, Medium 17 ja Hard 15. Lihtsal tasemel jõuab diiler sagedamini üle 21, sest võtab kaarte rohkem.
+- Võit annab 1 punkti, kaotus +1 punkti ja viik 0 punkti. Kui mängu alguses saadakse 2 esimese kaardiga blackjack, siis antakse 5 punkti
