@@ -1,12 +1,16 @@
-# Projekti dokumentatsioon
+# Kaasaskantev Blackjacki Masin
 
-## 1. Projekti eesmärk ja seadme lühikirjeldus
-**Mis asi see on, mida ja miks me teeme? Millist praktilist probleemi see lahendab?**
+# Projekti eesmärk ja lühikirjeldus
+Projekti eesmärk oli luua kaasaskantev masin, millega on võimalik mängida blackjacki.
+Mängg käib ühe mängija ja diileri vahel, ning mängja saab valida 3 erineva raksuasastme vahel.
+Tegu on traditsioonilise blackjackiga, kus mängija 'hitib' või 'standib', proovides saada nii
+ligidale 21-ühele kui võimalik. Seade on mõeldud hasartmängude huvilistele või inimiestele kellel on igav.
 
-- Minu projekti eesmärk oli luua kaasaskantev blackjacki mängumasin
-- Ehitasin sellise masina kuna mulle väga meeldiv blackjacki mangida
-- Peamine probleem mida see lahendab on igavus
-- Peamised komponendid: Arduino mikrokontroller, 2 LCD ekraani, 1 nelja kohaline TM1637 ekraain ja 2 nuppu
+Masin kasutab kahte LCD ekraani koos I2C mooduliga, ühte nelja kohalist TM1637 moodulit, kahte nuppu ja Arduino UNO-t ise.
+Masina ülemine ekraan kuvab mängija kaardid ja alumine ekraan kuvad diileri kaardid.
+
+Masina tööle panemisel
+
 
 ---
 
