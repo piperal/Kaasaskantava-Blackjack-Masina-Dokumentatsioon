@@ -35,6 +35,7 @@ Viik annab 0 ja diileri blackjack on 0 punkti.
 - Diiler võtab kaarte juurde → kuvatakse LCD ekraanil
 - Diiler kaotab/võidab → kuvatakse LCD ekraanil
 - Mängija võidab/kaotab → punktisumma TM1637 ekraani suureneb/väheneb
+- Raskusastme valik → kuvatakse LCD ekraanil
 
 ---
 
@@ -66,6 +67,7 @@ Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](/hardware/kom
 - 2 mikrolülitit, Tactile Push Button Switch
 - 3D prinditud ümbris
 - Toiteallikas:  USB akupank, 5V ~2 A
+- 3D-ümbris: [pealmine kaas](/hardware/blackjack-cover-top.stl), [alumine kast](/hardware/blackjack-cover-bottom.stl)
 
 ---
 
