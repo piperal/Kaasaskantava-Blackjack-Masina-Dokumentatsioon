@@ -77,4 +77,4 @@ Igale mängu osale on loodud funktsioon mida kutsutakse õigel ajal.
 Enne igat toimingut ootab süsteem mängija sisendit ja käitub sõltuvalt 
 sisendist mis talle sai antud.
 
-Kood asub: src/blackjack1screen.ino
+Kood asub: [src/blackjack1screen.ino](src/blackjack1screen.ino)
