@@ -9,14 +9,16 @@ ligidale 21-ühele kui võimalik. Seade on mõeldud hasartmängude huvilistele v
 Masin kasutab kahte LCD ekraani koos I2C mooduliga, ühte nelja kohalist TM1637 moodulit, kahte nuppu ja Arduino UNO-t ise.
 Masina ülemine ekraan kuvab mängija kaardid ja alumine ekraan kuvad diileri kaardid.
 
-Masina tööle panemisel
+Masina tööle panemisel kuvatakse ülemisele ekraanile juhend, et mida kumbki nupp teeb ja on võimalik muuta raskusastet, 
+või kohe minna mängima.
+
+4 kohaline TM1637 ekraan näitab mängija skoori, võit annab 1 punkti, kaotus võtab 1 punkti ja blackjack annab 2 punkti. 
+Viik annab 0 ja diileri blackjack võtab 1 punkti.
 
 
 ---
 
 ## 2. Sisendite loetelu
-**Millised on süsteemi poolt loetavad / mõõdetavad sisendid? Millega neid mõõdetakse / tuvastatakse?**
-
 
 - Nupp "hit" ehk, vasakpoolne nupp mängu sees võtab kaarte juurde
 - Nupp "hit" mängust väljas läheb järgmisele lehele (kui mäng läbi saab saab minna 'hit' nupuga edasi)
@@ -26,13 +28,12 @@ Masina tööle panemisel
 ---
 
 ## 3. Väljundite loetelu
-**Mida süsteem teeb / muudab? Millega väljund realiseeritakse?**
 
-- Mängija võtab kaarte juurde → LCD ekraan
-- Mängija kaotab/võidab → LCD ekraan
-- Diiler võtab kaarte juurde → LCD ekraan
-- Diiler kaotab/võidab → LCD ekraan
-- Mängija võidab/kaotab → TM1637
+- Mängija võtab kaarte juurde → kuvatakse LCD ekraanil
+- Mängija kaotab/võidab/jääb viiki/blackjack → kuvatakse LCD ekraanil
+- Diiler võtab kaarte juurde → kuvatakse LCD ekraanil
+- Diiler kaotab/võidab → kuvatakse LCD ekraanil
+- Mängija võidab/kaotab → punktisumma TM1637 ekraani suureneb/väheneb
 
 ---
 
