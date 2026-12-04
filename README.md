@@ -142,6 +142,11 @@ Mängus olekut kontrollitakse 3 lipuga: selectingDifficulty, playerTurn ja gameO
 ![ühendused ilma korpusetta](/docs/20261118_153154.jpg)
 ![ühendused ilma korpusetta](/docs/20261118_153313.jpg)
 
+## 9. Lisa info
+
+Veel lisasin hardware kasuta enda .blend failid, kus on näha minu originaalset ja uuendatud 3D mudelit. Uuendatud mudel [blackjack cover updated](/hardware/blackjack-cover-updated.blend) on uus versioon praegusest ümbrisest,
+kuna sellel mis praegu kasutusel on on mõned vead, sest ei arvestanud LCD ekraani lauaga ja ühendatud juhtemtega. Uuel versioonil on üks kruvi paigutus jalg lühem ja seinad on paksemad.
+
 ## Meeskond
 
 - Õppeaine: IFI6203.DT Robootika  
