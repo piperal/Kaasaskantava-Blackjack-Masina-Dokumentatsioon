@@ -142,3 +142,9 @@ Mängus olekut kontrollitakse 3 lipuga: selectingDifficulty, playerTurn ja gameO
 ## 8. Fotod
 ![ühendused ilma korpusetta](/docs/20261118_153154.jpg)
 ![ühendused ilma korpusetta](/docs/20261118_153313.jpg)
+
+## Meeskond
+
+- Õppeaine: IFI6203.DT Robootika  
+- Autor: Roland Piperal
+- Aasta / semester: sügis, 2026
