@@ -13,7 +13,7 @@ Masina tööle panemisel kuvatakse ülemisele ekraanile juhend, et mida kumbki n
 või kohe minna mängima.
 
 4 kohaline TM1637 ekraan näitab mängija skoori, võit annab 1 punkti, kaotus võtab 1 punkti ja kahe esimese kaardiga blackjack annab 5 punkti. 
-Viik annab 0 ja diileri blackjack võtab 1 punkti.
+Viik annab 0 ja diileri blackjack on 0 punkti.
 
 
 ---
@@ -23,7 +23,7 @@ Viik annab 0 ja diileri blackjack võtab 1 punkti.
 - Nupp "hit" ehk, vasakpoolne nupp mängu sees võtab kaarte juurde
 - Nupp "hit" mängust väljas läheb järgmisele lehele (kui mäng läbi saab saab minna 'hit' nupuga edasi)
 - Nupp "stand" ehk, parempoolne nupp mängu sees lõpetab mängija kaartide võtmise
-- Nupp "stand" mängust väljas valib rastustaset (easy, normal, hard)
+- Nupp "stand" mängust väljas valib rastustaset (easy, medium, hard)
 
 ---
 
@@ -47,9 +47,17 @@ Viik annab 0 ja diileri blackjack võtab 1 punkti.
   - kui on mängus sees, siis lõpetatakse kaartide juurde võtmine
   - Kui ei ole mängus sees, siis vahetatakse raskusastmete vahel või minnakse peale mängu läbi saamist raskusatme valimise menüsse
 
+- kui mängija summa läheb üle 21, kaotab ta kohe (−1);
+- kui mängija summa on täpselt 21, läheb käik automaatselt diilerile;
+- blackjack kahe esimese kaardiga: mängijal +5, diileril 0, mõlemal 0;
+- diiler võtab kaarte, kuni summa jõuab 19-ni (Easy), 17-ni (Medium) või 15-ni (Hard);
+- kui diileri summa läheb üle 21, saab mängija +1. Kui mängija summa on suurem, saab ta +1, kui väiksem, siis −1, ja võrdse summaga 0;
+- äss on 11 punkti, aga muutub vajaduse korral 1-ks.
+
 ---
 
 ## 5. Süsteemi füüsiliste komponentide loetelu
+Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](../hardware/komponentide-loetelu.md)
 
 - Arduino Uno (mikrokontroller)
 - 2 x LCD ekraan + I2C moodul 
@@ -127,4 +135,4 @@ Mängus on olekut kontrollitakse 3 lipuga: selectingDifficulty, playerTurn ja ga
 ### Mängu Loogika
 - Kardipakk koosneb numbritest 0 - 51, mis segatakse algoritmiga laiali
 - Diiler võtab kaarte kuni summa jõuab piirini dealerStandScrore. Piir sõltub raskusastmest: Easy puhul 19, Medium 17 ja Hard 15. Lihtsal tasemel jõuab diiler sagedamini üle 21, sest võtab kaarte rohkem.
-- Võit annab 1 punkti, kaotus +1 punkti ja viik 0 punkti. Kui mängu alguses saadakse 2 esimese kaardiga blackjack, siis antakse 5 punkti
+- Võit annab +1 punkti, kaotus -1 punkti ja viik 0 punkti. Kui mängu alguses saadakse 2 esimese kaardiga blackjack, siis antakse 5 punkti
