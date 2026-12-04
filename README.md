@@ -58,7 +58,7 @@ Viik annab 0 ja diileri blackjack on 0 punkti.
 ---
 
 ## 5. Süsteemi füüsiliste komponentide loetelu
-Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](../hardware/komponentide-loetelu.md)
+Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](/hardware/komponentide-loetelu.md)
 
 - Arduino Uno (mikrokontroller)
 - 2 x LCD ekraan + I2C moodul 
@@ -102,7 +102,7 @@ Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](../hardware/k
 
 ## 7. Tarkvara
 
-Kood asub: [src/blackjack1screen.ino](../src/blackjack1screen.ino)
+Kood asub: [src/blackjack1screen.ino](/src/blackjack1screen.ino)
 
 ### Riistvara
 - Kaks 16×2 LCD-ekraani I2C kaudu. Diileri ekraan on aadressil 0x27, mängija oma aadressil 0x26.
@@ -115,7 +115,7 @@ Kood asub: [src/blackjack1screen.ino](../src/blackjack1screen.ino)
 - TM1637 - sellega ühendatakse 4 kohaline ekraan
 
 ### Paigaldamine
-1. Avage fail [src/blackjack1screen.ino](../src/blackjack1screen.ino) Arduino UNO IDE-s
+1. Avage fail [src/blackjack1screen.ino](/src/blackjack1screen.ino) Arduino UNO IDE-s
 2. Copy paste kood, või uploadige see fail IDE-se
 3. Teegid saab lisada Arduino IDE library manageri kaudu
 4. Väga tähtis osa mida peab tegema on võtma üks LCD ekraan, ja vaadata selle taha paigaldatud I2C moodulit, ja teha kindlaks et kaks A0 joodi punkti oleks ühendatud, kuna muidu ei saa süsteem aru et tegu on 2 erineva ekraaniga
