@@ -70,11 +70,11 @@ Viik annab 0 ja diileri blackjack võtab 1 punkti.
 
 ---
 
-## 7. Süsteemi juhtiv kood (või pseudokood)
-
-Programmi loogika on üsna 'lihtne', kuna kogu kood käib mängija sisendi ümber.
-Igale mängu osale on loodud funktsioon mida kutsutakse õigel ajal.
-Enne igat toimingut ootab süsteem mängija sisendit ja käitub sõltuvalt 
-sisendist mis talle sai antud.
+## 7. Tarkvara
 
 Kood asub: [src/blackjack1screen.ino](../src/blackjack1screen.ino)
+
+### Teegid
+- Wire
+- LiquidCrystal_I2C - sellega ühendatakse LCD ekraanid
+- TM1637 - sellega ühendatakse 4 kohaline ekraan
