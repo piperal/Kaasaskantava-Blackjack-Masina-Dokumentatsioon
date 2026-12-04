@@ -1,5 +1,5 @@
 # Kaasaskantav Blackjacki Masin
-(Sama fail mis esimene README)
+(Sama sisu mis README-s)
 
 ## 1. Projekti eesmärk ja lühikirjeldus
 Projekti eesmärk oli luua kaasaskantev masin, millega on võimalik mängida blackjacki.
@@ -66,7 +66,7 @@ Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](/hardware/kom
 - 2 mikrolülitit, Tactile Push Button Switch
 - 3D prinditud ümbris
 - Toiteallikas:  USB akupank, 5V ~2 A
-
+- 3D-ümbris: [pealmine kaas](../hardware/blackjack-cover-top.stl), [alumine kast](../hardware/blackjack-cover-bottom.stl)
 ---
 
 ## 6. Ühendusskeem
