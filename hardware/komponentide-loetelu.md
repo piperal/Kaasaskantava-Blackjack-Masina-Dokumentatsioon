@@ -4,9 +4,13 @@
 - Mikrokontroller: Arduino Uno
 - Toiteplokk / aku: ~2 A 5V USB akupank 
 - Moodulid: Arduino UNO, kaks LCD 16×2 ekraani koos I2C mooduliga, üks TM1637 ja 2 nuppu
-- Draiverplaadid / moodulid: Wire.h, LiquidCrystal_I2C.h, TM1637Display.h
 - Kinnitused: silikoon, kruvid, liim
 - Kaablid, kruvid, prototüüplaud jne. 24 juhet
+
+## Teegid
+- Wire.h
+- LiquidCrystal_I2C.h
+- TM1637Display.h
 
 ## Lingid / allikad
 - LCD 16x2 ekraan – https://tinyurl.com/28dm6vaf
