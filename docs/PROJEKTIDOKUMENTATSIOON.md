@@ -115,7 +115,7 @@ Kood asub: [src/blackjack1screen.ino](../src/blackjack1screen.ino)
 1. Avage fail [src/blackjack1screen.ino](../src/blackjack1screen.ino) Arduino UNO IDE-s
 2. Copy paste kood, või uploadige see fail IDE-se
 3. Teegid saab lisada Arduino IDE library manageri kaudu
-4. Väga tähtis osa mida peab tegema on võtma üks LCD ekraan, ja vaadata selle taha paigaldatud I2C moodulit, ja teha kindlaks et kaks A0 joodi punkti oleks ühendatud, kuna muidu ei saa süsteem aru et tegu on 2 erineva ekraaniga
+4. Mängija ekraani I2C mooduli taga tuleb A0 joodipunktid omavahel ühendada. See muudab ekraani aadressiks 0x26. Diileri ekraanil jäävad punktid ühendamata (aadress 0x27). Muidu on mõlemal ekraanil sama aadress ja süsteem ei saa aru, et tegu on kahe erineva ekraaniga.
 
 ### Kuidas kood töötab
 Masinat tööle pannes jooksutatakse koodi setup(), mis aktiveerib ekraanid ja seab seemne, millega hakatakse genereerima suvalisi arve.
