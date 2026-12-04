@@ -64,9 +64,8 @@ Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](/hardware/kom
 - 2 x LCD ekraan + I2C moodul 
 - TM1637 moodul
 - 2 mikrolülitit, Tactile Push Button Switch
-- 3D prinditud ümbris
 - Toiteallikas:  USB akupank, 5V ~2 A
-- 3D-ümbris: [pealmine kaas](../hardware/blackjack%20cover%20top.stl), [alumine kast](../hardware/blackjack%20cover%20bottom.stl)
+- 3D prinditud ümbris: [pealmine kaas](../hardware/blackjack%20cover%20top.stl), [alumine kast](../hardware/blackjack%20cover%20bottom.stl)
 ---
 
 ## 6. Ühendusskeem
