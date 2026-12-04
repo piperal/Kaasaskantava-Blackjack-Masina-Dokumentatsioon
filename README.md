@@ -64,7 +64,6 @@ Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](/hardware/kom
 - 2 x LCD ekraan + I2C moodul 
 - TM1637 moodul
 - 2 mikrolülitit, Tactile Push Button Switch
-- 4 segmendiga TM1637 driver
 - 3D prinditud ümbris
 - Toiteallikas:  USB akupank, 5V ~2 A
 
@@ -94,7 +93,7 @@ Täpsem loetelu ja lingid on [../hardware/komponentide-loetelu.md](/hardware/kom
 | | 2. jalg | GND | |
 | Arduino Uno | A0 | – | ühendamata, juhusliku seemne allikas |
 |USB akupank|USB pesa|Arduino USB-pesa|-|
-|Arduino 5V ja GND| + / − | 5V / GND | -
+| Prototüüplaua toiteread | + / − | 5V / GND | - |
 
 ---
 
